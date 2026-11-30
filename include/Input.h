@@ -1,42 +1,38 @@
 #ifndef INPUT_H
 #define INPUT_H
 
+#if defined(_WIN32) && !defined(_WIN32_WINNT)
+#define _WIN32_WINNT 0x0601
+#endif
 #include <SDL.h>
 
 class Input {
 public:
-  static bool keys[256];
-  static int mouseX, mouseY;
-  static bool mouseLeft, mouseRight;
+    static bool keys[SDL_NUM_SCANCODES];
+    static bool pressed[SDL_NUM_SCANCODES];
+    static bool released[SDL_NUM_SCANCODES];
 
-  static void Update(SDL_Event &e) {
-    if (e.type == SDL_KEYDOWN) {
-      keys[e.key.keysym.scancode] = true;
-    }
-    if (e.type == SDL_KEYUP) {
-      keys[e.key.keysym.scancode] = false;
-    }
-    if (e.type == SDL_MOUSEMOTION) {
-      mouseX = e.motion.x;
-      mouseY = e.motion.y;
-    }
-    if (e.type == SDL_MOUSEBUTTONDOWN) {
-      if (e.button.button == SDL_BUTTON_LEFT)
-        mouseLeft = true;
-      if (e.button.button == SDL_BUTTON_RIGHT)
-        mouseRight = true;
-    }
-    if (e.type == SDL_MOUSEBUTTONUP) {
-      if (e.button.button == SDL_BUTTON_LEFT)
-        mouseLeft = false;
-      if (e.button.button == SDL_BUTTON_RIGHT)
-        mouseRight = false;
-    }
-  }
+    static int mouseX;
+    static int mouseY;
+    static int mouseDeltaX;
+    static int mouseDeltaY;
+    static bool mouseLeft;
+    static bool mouseRight;
+    static bool mouseMiddle;
+    static bool mouseLeftPressed;
+    static bool mouseRightPressed;
+    static bool mouseMiddlePressed;
 
-  static bool IsKeyDown(SDL_Scancode key) { return keys[key]; }
+    static void BeginFrame();
+    static void Reset();
+    static void Update(const SDL_Event& e);
+
+    static bool IsKeyDown(SDL_Scancode key);
+    static bool IsKeyPressed(SDL_Scancode key);
+    static bool IsKeyReleased(SDL_Scancode key);
+
+private:
+    static bool hasMousePos;
 };
-
-
 
 #endif
